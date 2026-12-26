@@ -1,3 +1,5 @@
+<img alt="ru-shopping-skill — скилл и CLI для AI-агентов: гостевое сравнение цен, watchlist и трекинг посылок в российских сервисах без входа в аккаунты" src="assets/banner.png">
+
 [![Тесты](https://github.com/Melidovskiy/ru-shopping-skill/actions/workflows/test.yml/badge.svg)](https://github.com/Melidovskiy/ru-shopping-skill/actions/workflows/test.yml)
 [![Version](https://img.shields.io/badge/version-1.0-blue)](scripts/ru_shopping.py)
 [![Python](https://img.shields.io/badge/Python-3.10+-orange)](scripts/ru_shopping.py)
@@ -76,6 +78,8 @@
 ## Установка
 
 Нужен Python 3.10 или новее. Внешние библиотеки ставить не нужно: утилита `scripts/ru_shopping.py` использует только стандартную библиотеку.
+
+Для площадок из раздела «только через реальный браузер» (Ozon, Wildberries, DNS и др.) агенту нужен встроенный браузер либо браузерный MCP (например, Playwright или Chrome DevTools MCP). Подключение Gmail опционально: без него трек-номера добавляются вручную через `parcel-add`.
 
 ### 1. Склонируйте репозиторий
 

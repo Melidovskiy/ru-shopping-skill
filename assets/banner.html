@@ -1,0 +1,96 @@
+<!doctype html>
+<!--
+  Исходник картинок для README и превью ссылок (Social preview).
+  Откройте в браузере:
+    banner.html                — шапка README, 1280×520 (снимок в 2x → banner.png)
+    banner.html?kind=social    — превью ссылок, 1280×640 (→ Settings → Social preview)
+  Блоки справа — список ITEMS внизу: [иконка, заголовок, подпись].
+  В README картинка показывается уменьшенной примерно втрое, поэтому шрифты здесь намеренно крупные.
+-->
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ru-shopping-skill banner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@800&display=block" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: transparent; }
+  body { width: var(--w); height: var(--h); font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+
+  .card {
+    position: relative; width: 100%; height: 100%; overflow: hidden;
+    display: flex; align-items: center; justify-content: space-between; gap: var(--gap);
+    padding: 0 var(--pad-x);
+    background:
+      radial-gradient(60% 90% at 18% 20%, rgba(255, 255, 255, .13), transparent 70%),
+      radial-gradient(40% 60% at 90% 100%, rgba(255, 255, 255, .05), transparent 70%),
+      linear-gradient(135deg, #1d1d1f 0%, #0c0c0d 55%, #050505 100%);
+  }
+  .card::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .05; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  html[data-kind="readme"] .card { border-radius: 22px; border: 1px solid rgba(255, 255, 255, .10); }
+  .card > * { position: relative; z-index: 1; }
+
+  .left { min-width: 0; }
+  h1 { font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: var(--fs-title); letter-spacing: -.03em; line-height: 1; color: #fff; white-space: nowrap; }
+  .sub { font-size: var(--fs-sub); font-weight: 500; line-height: 1.4; color: #fff; margin-top: var(--sp1); max-width: var(--sub-w); text-wrap: balance; }
+
+  .box { flex: none; width: var(--box); height: var(--box); border-radius: 26px; padding: var(--box-pad);
+         background: linear-gradient(160deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, .025));
+         border: 1.5px solid rgba(255, 255, 255, .14); box-shadow: 0 30px 60px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .06);
+         display: flex; flex-direction: column; }
+  .row { display: flex; align-items: center; gap: var(--col-gap); flex: 1; min-width: 0; }
+  .row + .row { border-top: 1.5px solid rgba(255, 255, 255, .09); }
+  .row svg { flex: none; width: var(--ico); height: var(--ico); stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .row b { display: block; font-weight: 600; font-size: var(--fs-name); line-height: 1.15; color: #fff; white-space: nowrap; }
+  .row span { display: block; font-size: var(--fs-what); line-height: 1.2; color: #b8b8b8; margin-top: .22em; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="left">
+    <h1>ru-shopping-skill</h1>
+    <p class="sub">Скилл для AI-агентов: гостевое сравнение цен, watchlist и трекинг посылок в российских сервисах без входа в аккаунты</p>
+  </div>
+  <div class="box"></div>
+</div>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="cart" viewBox="0 0 24 24"><circle cx="8" cy="20.5" r="1.3"/><circle cx="18" cy="20.5" r="1.3"/><path d="M2 3h2.2l2.6 12.2a1.8 1.8 0 0 0 1.8 1.4h9.3a1.8 1.8 0 0 0 1.8-1.4L21.4 7H5.2"/></symbol>
+  <symbol id="tag" viewBox="0 0 24 24"><path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4Z"/><circle cx="7.5" cy="7.5" r="1.2"/></symbol>
+  <symbol id="box" viewBox="0 0 24 24"><path d="M11 21.7a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7Z"/><path d="M12 22V12"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="m7.5 4.3 9 5.1"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m21.5 7-8.4 5.4a2 2 0 0 1-2.2 0L2.5 7"/></symbol>
+  <symbol id="more" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle cx="7.8" cy="12" r=".7" fill="#fff"/><circle cx="12" cy="12" r=".7" fill="#fff"/><circle cx="16.2" cy="12" r=".7" fill="#fff"/></symbol>
+</svg>
+
+<script>
+  var ITEMS = [
+    ['cart', 'Ozon, WB, Маркет', 'гостевой поиск и цены'],
+    ['tag',  'Цена за единицу',  '₽ / 100 г, карта и обычная'],
+    ['box',  'Посылки и ПВЗ',    'Cainiao, ГдеПосылка, 5Post'],
+    ['mail', 'Письма в Gmail',   'статусы в режиме чтения']
+  ];
+  document.querySelector('.box').innerHTML = ITEMS.map(function (a) {
+    return '<div class="row"><svg><use href="#' + a[0] + '"/></svg><div><b>' + a[1] + '</b><span>' + a[2] + '</span></div></div>';
+  }).join('') + '<div class="row"><svg><use href="#more"/></svg><div><b>Watchlist и история</b></div></div>';
+
+  var q = new URLSearchParams(location.search);
+  var kind = q.get('kind') === 'social' ? 'social' : 'readme';
+  document.documentElement.dataset.kind = kind;
+  var S = kind === 'social'
+    ? { w: 1280, h: 640, padX: 60, gap: 40, title: 66, sub: 29, subW: 640, sp1: 28, box: 460, boxPad: 30, ico: 32, colGap: 18, name: 26, what: 20 }
+    : { w: 1280, h: 520, padX: 56, gap: 40, title: 70, sub: 28, subW: 680, sp1: 26, box: 420, boxPad: 26, ico: 30, colGap: 18, name: 24, what: 19 };
+  var r = document.documentElement.style;
+  [['--w', S.w], ['--h', S.h], ['--pad-x', S.padX], ['--gap', S.gap], ['--fs-title', S.title], ['--fs-sub', S.sub],
+   ['--sub-w', S.subW], ['--sp1', S.sp1], ['--box', S.box], ['--box-pad', S.boxPad], ['--ico', S.ico], ['--col-gap', S.colGap],
+   ['--fs-name', S.name], ['--fs-what', S.what]
+  ].forEach(function (p) { r.setProperty(p[0], p[1] + 'px'); });
+  document.body.dataset.ready = '1';
+</script>
+</body>
+</html>
