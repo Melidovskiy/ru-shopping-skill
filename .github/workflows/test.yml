@@ -1,0 +1,24 @@
+name: Тесты
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Проверка синтаксиса
+        run: python -m py_compile scripts/ru_shopping.py tests/test_ru_shopping.py
+      - name: Тесты
+        run: python -B -m unittest discover -s tests -v

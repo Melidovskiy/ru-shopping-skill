@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+ledger.json
+*.ledger.json
+cache/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,27 @@
+name: Сообщить о проблеме
+description: Ошибка в утилите, сломанная маршрутизация площадки или неверный расчёт
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Не прикладывайте личный `ledger.json`, реальные трек-номера, адреса ПВЗ, телефоны и тексты писем целиком.
+  - type: input
+    id: env
+    attributes:
+      label: Среда и версия Python
+      placeholder: Например, Linux VM / Ubuntu 24.04 / Python 3.12
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Что пошло не так
+      description: Опишите команду или площадку, ожидаемое и фактическое поведение.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Вывод команды (без личных данных)
+      render: text
