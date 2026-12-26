@@ -13,8 +13,8 @@ description: >-
 # ru-shopping
 
 Unified, read-only shopping assistant and parcel tracker designed for AI agents
-running in cloud sandboxes (Claude Code, OpenClaw, Muse, and similar agent
-runtimes).
+running in cloud sandboxes or local workspaces (Claude Code, OpenAI Dots,
+Grok Bot, OpenClaw, Muse, and other Agent Skills runtimes).
 
 ## Core Safety & Honesty Rules
 

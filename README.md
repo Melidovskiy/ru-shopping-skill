@@ -1,11 +1,11 @@
 <img alt="ru-shopping-skill — скилл и CLI для AI-агентов: гостевое сравнение цен, watchlist и трекинг посылок в российских сервисах без входа в аккаунты" src="assets/banner.png">
 
 [![Тесты](https://github.com/Melidovskiy/ru-shopping-skill/actions/workflows/test.yml/badge.svg)](https://github.com/Melidovskiy/ru-shopping-skill/actions/workflows/test.yml)
-[![Version](https://img.shields.io/badge/version-1.0-blue)](scripts/ru_shopping.py)
-[![Python](https://img.shields.io/badge/Python-3.10+-orange)](scripts/ru_shopping.py)
+[![Version](https://img.shields.io/badge/version-1.0-blue)](skills/ru-shopping/scripts/ru_shopping.py)
+[![Python](https://img.shields.io/badge/Python-3.10+-orange)](skills/ru-shopping/scripts/ru_shopping.py)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-Скилл и вспомогательная утилита для AI-агентов с поддержкой Agent Skills (Claude Code, OpenClaw, Muse и совместимых сред): гостевой поиск и сравнение цен в российских магазинах, отслеживание целевой цены, трекинг посылок через рабочие с зарубежного IP каналы и локальная история покупок.
+Скилл и вспомогательная утилита для AI-агентов с поддержкой стандарта Agent Skills (Claude Code, OpenAI Dots, Grok Bot, OpenClaw, Muse и совместимых сред): гостевой поиск и сравнение цен в российских магазинах, отслеживание целевой цены, трекинг посылок через рабочие с зарубежного IP каналы и локальная история покупок.
 
 Работа строится строго в режиме чтения: без входа в личные кабинеты магазинов, без SMS-кодов, банковских карт и обхода капч. Личные данные о покупках и треках хранятся только в локальном файле `ledger.json` вне репозитория и никуда не отправляются.
 
@@ -77,23 +77,29 @@
 
 ## Установка
 
-Нужен Python 3.10 или новее. Внешние библиотеки ставить не нужно: утилита `scripts/ru_shopping.py` использует только стандартную библиотеку.
+Нужен Python 3.10 или новее. Внешние библиотеки ставить не нужно: утилита `skills/ru-shopping/scripts/ru_shopping.py` использует только стандартную библиотеку.
 
 Для площадок из раздела «только через реальный браузер» (Ozon, Wildberries, DNS и др.) агенту нужен встроенный браузер либо браузерный MCP (например, Playwright или Chrome DevTools MCP). Подключение Gmail опционально: без него трек-номера добавляются вручную через `parcel-add`.
 
-### 1. Склонируйте репозиторий
+### 1. Установите скилл
+
+Каталог `skills/ru-shopping/` самодостаточен — в нём лежат `SKILL.md`, `references/` и `scripts/ru_shopping.py`.
+
+Через `skills` CLI (Claude Code, OpenAI Dots, Grok Bot, OpenClaw и совместимые):
+
+```bash
+npx skills add Melidovskiy/ru-shopping-skill --skill ru-shopping
+```
+
+Либо вручную — склонируйте репозиторий и скопируйте `skills/ru-shopping/` в каталог скиллов вашей среды (например, `~/.grok/skills/ru-shopping/` для Grok Bot, импорт папки/`.zip` для OpenAI Dots или каталог скиллов Muse / Claude Code):
 
 ```bash
 git clone https://github.com/Melidovskiy/ru-shopping-skill.git ~/workspace/tools/ru-shopping-skill
 ```
 
-### 2. Подключите скилл в агенте
-
-Скопируйте каталог `skills/ru-shopping/` (вместе с `references/`) в папку скиллов вашего агента (Claude Code, OpenClaw, Muse или другой совместимой среды).
-
 Личный файл `ledger.json` по умолчанию создаётся отдельно от репозитория — в `~/.local/share/ru-shopping/ledger.json` (права `0600` на Linux/macOS). Путь можно переопределить флагом `--ledger` или переменной окружения `RU_SHOPPING_LEDGER`.
 
-### 3. Проверьте работу локально
+### 2. Проверьте работу локально
 
 ```bash
 cd ~/workspace/tools/ru-shopping-skill
@@ -105,31 +111,31 @@ python3 -m unittest discover -s tests -v
 Проект состоит из двух частей:
 
 - **Скилл** (`skills/ru-shopping/SKILL.md` и папка `references/`) задаёт агенту правила: какие площадки выбирать под категорию, когда идти обычным HTTP, а когда браузером, какие домены пропускать сразу, как читать письма из Gmail в режиме только чтения и как форматировать сравнение цен.
-- **Утилита** (`scripts/ru_shopping.py`) берёт на себя всю детерминированную логику: расчёт цены за единицу, сортировку предложений с флагами рисков, 45-минутный кэш, хранение watchlist, посылок и истории покупок, определение перевозчика, запросы к публичному API Cainiao и генерацию обезличенного статуса.
+- **Утилита** (`skills/ru-shopping/scripts/ru_shopping.py`) берёт на себя всю детерминированную логику: расчёт цены за единицу, сортировку предложений с флагами рисков, 45-минутный кэш, хранение watchlist, посылок и истории покупок, определение перевозчика, запросы к публичному API Cainiao и генерацию обезличенного статуса.
 
 Основные команды CLI:
 
 ```bash
 # План маршрутизации для категории (electronics, everyday, pharmacy, travel, tracking, all)
-python3 scripts/ru_shopping.py route electronics
+python3 skills/ru-shopping/scripts/ru_shopping.py route electronics
 
 # Честная цена за единицу и скидка по спецкарте
-python3 scripts/ru_shopping.py unit-price 2250 "Протеин 900 г" --card-price 1980
+python3 skills/ru-shopping/scripts/ru_shopping.py unit-price 2250 "Протеин 900 г" --card-price 1980
 
 # Отслеживание цены
-python3 scripts/ru_shopping.py watch-add --title "SSD 1 ТБ" --url "https://example.test/ssd" --store DNS --target-price 8000 --current-price 9500
-python3 scripts/ru_shopping.py watch-record --id <id> --price 7600
+python3 skills/ru-shopping/scripts/ru_shopping.py watch-add --title "SSD 1 ТБ" --url "https://example.test/ssd" --store DNS --target-price 8000 --current-price 9500
+python3 skills/ru-shopping/scripts/ru_shopping.py watch-record --id <id> --price 7600
 
 # Трекинг посылки и архивация в историю
-python3 scripts/ru_shopping.py parcel-add --track LP00000000000001 --title "USB Hub" --store AliExpress --price 1200
-python3 scripts/ru_shopping.py parcel-track --all
-python3 scripts/ru_shopping.py parcel-complete --track LP00000000000001
+python3 skills/ru-shopping/scripts/ru_shopping.py parcel-add --track LP00000000000001 --title "USB Hub" --store AliExpress --price 1200
+python3 skills/ru-shopping/scripts/ru_shopping.py parcel-track --all
+python3 skills/ru-shopping/scripts/ru_shopping.py parcel-complete --track LP00000000000001
 
 # Поиск по прошлым покупкам
-python3 scripts/ru_shopping.py history-search "USB Hub"
+python3 skills/ru-shopping/scripts/ru_shopping.py history-search "USB Hub"
 
 # Обезличенный статус для внешнего дашборда
-python3 scripts/ru_shopping.py status-summary
+python3 skills/ru-shopping/scripts/ru_shopping.py status-summary
 ```
 
 Уведомления работают по принципу «тихо по умолчанию»: утилита возвращает `"notify": true` только при снижении цены ниже целевого порога, при смене ключевого этапа доставки (`shipped`, `customs`, `arrived_ru`, `out_for_delivery`, `ready_for_pickup`, `exception`) или когда до конца срока хранения на ПВЗ остаётся 3 дня и меньше.

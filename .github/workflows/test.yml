@@ -19,6 +19,6 @@ jobs:
         with:
           python-version: "3.12"
       - name: Проверка синтаксиса
-        run: python -m py_compile scripts/ru_shopping.py tests/test_ru_shopping.py
+        run: python -m py_compile skills/ru-shopping/scripts/ru_shopping.py tests/test_ru_shopping.py
       - name: Тесты
         run: python -B -m unittest discover -s tests -v
